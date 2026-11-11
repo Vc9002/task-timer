@@ -1,13 +1,13 @@
 <script lang="ts">
   import TaskTreeNode from "./TaskTreeNode.svelte";
-  import { completeTodoistTask, duplicateTask, scheduleTask, setTaskStatus, updateTask, type TaskRecord, type TaskType } from "$lib/api";
-  import { timerStore } from "$lib/stores/timer.svelte";
-  import { formatDurationShort, formatDue, localDate } from "$lib/format";
-  import { toastStore } from "$lib/stores/toast.svelte";
+  import { completeTodoistTask, duplicateTask, scheduleTask, setTaskStatus, updateTask, type TaskRecord, type TaskType } from "#lib/api.ts";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
+  import { formatDurationShort, formatDue, localDate } from "#lib/format.ts";
+  import { toastStore } from "#lib/stores/toast.svelte.ts";
   import Icon from "./Icon.svelte";
   import TaskPlanning from "./TaskPlanning.svelte";
-  import { PRIORITY_LABELS, DEFAULT_PRIORITY } from "$lib/priority";
-  import { TASK_TYPES, parseTags, taskTypeLabel } from "$lib/taskMetadata";
+  import { PRIORITY_LABELS, DEFAULT_PRIORITY } from "#lib/priority.ts";
+  import { TASK_TYPES, parseTags, taskTypeLabel } from "#lib/taskMetadata.ts";
   type TreeTask = TaskRecord & { context_only?: boolean; overdue?: boolean };
   let { task, tasks, courseCode, onchanged, onhistory, ondelete, path = [] }: {
     task: TreeTask; tasks: TreeTask[]; courseCode: string; onchanged: () => Promise<void>;

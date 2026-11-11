@@ -2,8 +2,8 @@
   import { onMount } from "svelte";
   import { goto } from "$app/navigation";
   import Modal from "./Modal.svelte";
-  import { listClasses, listTasksForClass, getToday, type ClassRecord, type TaskRecord } from "$lib/api";
-  import { timerStore } from "$lib/stores/timer.svelte";
+  import { listClasses, listTasksForClass, getToday, type ClassRecord, type TaskRecord } from "#lib/api.ts";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
 
   let { onclose, onquickadd, onstart }: {
     onclose: () => void;

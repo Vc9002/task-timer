@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Modal from "./Modal.svelte";
-  import { createTask, getEstimateSuggestion, instantiateTaskTemplate, listClasses, listTaskTemplates, listTasksForClass, type ClassRecord, type EstimateSuggestion, type TaskRecord, type TaskTemplate, type TaskType } from "$lib/api";
-  import { TASK_TYPES, parseTags } from "$lib/taskMetadata";
-  import { timerStore } from "$lib/stores/timer.svelte";
+  import { createTask, getEstimateSuggestion, instantiateTaskTemplate, listClasses, listTaskTemplates, listTasksForClass, type ClassRecord, type EstimateSuggestion, type TaskRecord, type TaskTemplate, type TaskType } from "#lib/api.ts";
+  import { TASK_TYPES, parseTags } from "#lib/taskMetadata.ts";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
   let { onclose }: { onclose: () => void } = $props();
   let classes = $state<ClassRecord[]>([]);
   let parents = $state<TaskRecord[]>([]);

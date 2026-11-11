@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import TaskTreeNode from "$lib/components/TaskTreeNode.svelte";
+  import TaskTreeNode from "#lib/components/TaskTreeNode.svelte";
   import {
     listClasses,
     createClass,
@@ -13,9 +13,9 @@
     type ClassRecord,
     type TaskRecord,
     type TaskHistory,
-  } from "$lib/api";
-  import { timerStore } from "$lib/stores/timer.svelte";
-  import { formatDurationShort, formatSignedDurationShort } from "$lib/format";
+  } from "#lib/api.ts";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
+  import { formatDurationShort, formatSignedDurationShort } from "#lib/format.ts";
 
   let classes = $state<ClassRecord[]>([]);
   let tasksByClass = $state<Record<number, TaskRecord[]>>({});

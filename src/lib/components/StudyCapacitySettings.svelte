@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getStudyCapacity, setStudyCapacity } from "$lib/api";
+  import { getStudyCapacity, setStudyCapacity } from "#lib/api.ts";
 
   const weekdayLabels = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   let minutes = $state<(number | null)[]>(new Array(7).fill(null));

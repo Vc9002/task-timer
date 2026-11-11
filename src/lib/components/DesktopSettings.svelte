@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
-  import { exportData, importBackup, notificationSettings, saveNotificationSettings, testNotification } from "$lib/api";
+  import { exportData, importBackup, notificationSettings, saveNotificationSettings, testNotification } from "#lib/api.ts";
   type Settings = { close_to_tray: boolean; start_hidden: boolean; shortcuts: string[] };
   let settings = $state<Settings | null>(null);
   let autostart = $state(false);

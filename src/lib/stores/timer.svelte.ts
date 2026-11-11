@@ -1,7 +1,7 @@
 import {
   getActiveSession, startTimer, pauseTimer, resumeTimer, finishTimer,
   startClassTimer, cancelTimer, switchTimer, recoverTimer, type ActiveSessionInfo, type TimerError,
-} from "$lib/api";
+} from "#lib/api.ts";
 
 class TimerStore {
   active = $state<ActiveSessionInfo | null>(null);

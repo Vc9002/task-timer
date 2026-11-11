@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { getVersion } from "@tauri-apps/api/app";
-  import { updaterStore } from "$lib/stores/updater.svelte";
+  import { updaterStore } from "#lib/stores/updater.svelte.ts";
 
   let version = $state("");
 

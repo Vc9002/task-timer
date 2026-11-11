@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { createExam, deleteExam, getSemesterDashboard, listClasses, listExams, type ClassRecord, type Exam, type SemesterDashboard } from "$lib/api";
-  import { formatDurationShort, formatMinutesShort } from "$lib/format";
+  import { createExam, deleteExam, getSemesterDashboard, listClasses, listExams, type ClassRecord, type Exam, type SemesterDashboard } from "#lib/api.ts";
+  import { formatDurationShort, formatMinutesShort } from "#lib/format.ts";
   let classes = $state<ClassRecord[]>([]); let semester = $state(""); let dashboard = $state<SemesterDashboard | null>(null); let exams = $state<Exam[]>([]); let title = $state(""); let classId = $state<number | null>(null); let examDate = $state(""); let target = $state<number | undefined>(); let error = $state(""); let busy = $state(false);
   async function refresh() { try { classes = await listClasses(); semester ||= classes[0]?.semester ?? ""; classId ??= classes[0]?.id ?? null; if (semester) dashboard = await getSemesterDashboard(semester); exams = await listExams(); error = ""; } catch (e) { error = String(e); } }
   async function addExam(event: SubmitEvent) { event.preventDefault(); if (!classId || !title.trim() || !examDate || busy) return; busy = true; try { await createExam({ class_id: classId, title: title.trim(), exam_date: examDate, target_study_minutes: target ?? null }); title = ""; target = undefined; exams = await listExams(); } catch (e) { error = String(e); } finally { busy = false; } }

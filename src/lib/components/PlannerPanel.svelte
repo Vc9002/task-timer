@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { applyPlan, getPlanProposal, type PlanProposal, type ProposedBlock } from "$lib/api";
-  import { formatMinutesShort } from "$lib/format";
+  import { applyPlan, getPlanProposal, type PlanProposal, type ProposedBlock } from "#lib/api.ts";
+  import { formatMinutesShort } from "#lib/format.ts";
   let { startDate, days, onclose, onapplied }: { startDate: string; days: number; onclose: () => void; onapplied: () => Promise<void> } = $props();
   let proposal = $state<PlanProposal | null>(null); let excluded = $state<string[]>([]); let error = $state(""); let busy = $state(false);
   function key(block: ProposedBlock, index: number) { return `${block.task_id}-${block.planned_date}-${index}`; }

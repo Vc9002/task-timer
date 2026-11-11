@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getIdleThreshold, saveIdleThreshold } from "$lib/api";
+  import { getIdleThreshold, saveIdleThreshold } from "#lib/api.ts";
 
   let minutes = $state(5);
   let error = $state("");

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { getCalendar, scheduleTask, type CalendarDay } from "$lib/api";
-  import { localDate } from "$lib/format";
+  import { getCalendar, scheduleTask, type CalendarDay } from "#lib/api.ts";
+  import { localDate } from "#lib/format.ts";
   let month = $state(localDate().slice(0, 7));
   let days = $state<CalendarDay[]>([]);
   let error = $state("");

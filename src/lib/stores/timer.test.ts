@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const session = { session: { id: 1 }, task_title: "Read", class_course_code: "LGST", is_paused: true, elapsed_seconds: 10 };
 const api = vi.hoisted(() => ({ pauseTimer: vi.fn(), getActiveSession: vi.fn() }));
-vi.mock("$lib/api", () => api);
+vi.mock("#lib/api.ts", () => api);
 
 async function freshStore() {
   vi.resetModules();

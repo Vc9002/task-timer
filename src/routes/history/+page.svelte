@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getDayView, editSessionDuration, type DayView } from "$lib/api";
-  import { formatDurationShort, localDate } from "$lib/format";
+  import { getDayView, editSessionDuration, type DayView } from "#lib/api.ts";
+  import { formatDurationShort, localDate } from "#lib/format.ts";
 
   let date = $state(localDate());
   let view = $state<DayView | null>(null);

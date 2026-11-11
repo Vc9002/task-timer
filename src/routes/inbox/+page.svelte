@@ -1,7 +1,7 @@
 <script lang="ts">
-  import TaskTreeNode from "$lib/components/TaskTreeNode.svelte";
-  import { listInbox, type InboxTask } from "$lib/api";
-  import { timerStore } from "$lib/stores/timer.svelte";
+  import TaskTreeNode from "#lib/components/TaskTreeNode.svelte";
+  import { listInbox, type InboxTask } from "#lib/api.ts";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
 
   let tasks = $state<InboxTask[]>([]);
   let error = $state("");

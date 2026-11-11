@@ -1,10 +1,10 @@
 <script lang="ts">
-  import TaskTreeNode from "$lib/components/TaskTreeNode.svelte";
-  import PlannerPanel from "$lib/components/PlannerPanel.svelte";
-  import Icon from "$lib/components/Icon.svelte";
-  import { getToday, type TodaySummary } from "$lib/api";
-  import { timerStore } from "$lib/stores/timer.svelte";
-  import { formatDurationShort, formatDue, localDate } from "$lib/format";
+  import TaskTreeNode from "#lib/components/TaskTreeNode.svelte";
+  import PlannerPanel from "#lib/components/PlannerPanel.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import { getToday, type TodaySummary } from "#lib/api.ts";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
+  import { formatDurationShort, formatDue, localDate } from "#lib/format.ts";
 
   let today = $state<TodaySummary | null>(null);
   let error = $state("");

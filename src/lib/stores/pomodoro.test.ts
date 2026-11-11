@@ -6,12 +6,12 @@ const timer = vi.hoisted(() => ({
   resume: vi.fn(),
 }));
 
-vi.mock("$lib/api", () => ({
+vi.mock("#lib/api.ts", () => ({
   getPomodoroSettings: vi.fn(async () => ({ work_minutes: 25, break_minutes: 5, long_break_minutes: 15 })),
   notifyPomodoroPhase: vi.fn(async () => {}),
   setTrayPomodoroStatus: vi.fn(async () => {}),
 }));
-vi.mock("$lib/stores/timer.svelte", () => ({ timerStore: timer }));
+vi.mock("#lib/stores/timer.svelte.ts", () => ({ timerStore: timer }));
 
 const KEY = "tasktimer-pomodoro-v02";
 const MIN = 60_000;

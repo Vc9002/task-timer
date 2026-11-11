@@ -1,28 +1,28 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { page } from "$app/stores";
-  import { timerStore } from "$lib/stores/timer.svelte";
-  import { pomodoroStore } from "$lib/stores/pomodoro.svelte";
-  import { updaterStore } from "$lib/stores/updater.svelte";
-  import { themeStore } from "$lib/stores/theme.svelte";
-  import { toastStore } from "$lib/stores/toast.svelte";
-  import Modal from "$lib/components/Modal.svelte";
-  import { formatHms } from "$lib/format";
-  import QuickAdd from "$lib/components/QuickAdd.svelte";
+  import { page } from "$app/state";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
+  import { pomodoroStore } from "#lib/stores/pomodoro.svelte.ts";
+  import { updaterStore } from "#lib/stores/updater.svelte.ts";
+  import { themeStore } from "#lib/stores/theme.svelte.ts";
+  import { toastStore } from "#lib/stores/toast.svelte.ts";
+  import Modal from "#lib/components/Modal.svelte";
+  import { formatHms } from "#lib/format.ts";
+  import QuickAdd from "#lib/components/QuickAdd.svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
-  import TaskPicker from "$lib/components/TaskPicker.svelte";
-  import CommandPalette from "$lib/components/CommandPalette.svelte";
-  import Icon from "$lib/components/Icon.svelte";
-  import "$lib/app.css";
+  import TaskPicker from "#lib/components/TaskPicker.svelte";
+  import CommandPalette from "#lib/components/CommandPalette.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import "#lib/app.css";
   let pickerOpen = $state(false);
   let commandPaletteOpen = $state(false);
   let focusMode = $state(false);
   const shortcutHint = typeof navigator !== "undefined" && /mac/i.test(navigator.platform) ? "⌘K" : "Ctrl K";
 
   let { children } = $props();
-  let isQuickCapture = $derived($page.url.pathname === "/quick-capture");
-  let isMiniTimer = $derived($page.url.pathname === "/mini-timer");
+  let isQuickCapture = $derived(page.url.pathname === "/quick-capture");
+  let isMiniTimer = $derived(page.url.pathname === "/mini-timer");
   let isBareWindow = $derived(isQuickCapture || isMiniTimer);
 
   onMount(() => {
@@ -208,7 +208,7 @@
     <button class="focus-toggle" onclick={toggleFocusMode}><Icon name="focus" size={14} />{focusMode ? "Exit Focus Mode" : "Focus Mode"}</button>
     <nav aria-label="Main navigation">
     {#each links as link}
-      <a href={link.href} class:active={$page.url.pathname === link.href} aria-current={$page.url.pathname === link.href ? "page" : undefined}><Icon name={link.icon} />{link.label}</a>
+      <a href={link.href} class:active={page.url.pathname === link.href} aria-current={page.url.pathname === link.href ? "page" : undefined}><Icon name={link.icon} />{link.label}</a>
     {/each}
     </nav>
     <div class="pomodoro-widget" class:on-break={pomodoroStore.phase === "break"}>

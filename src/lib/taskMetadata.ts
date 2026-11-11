@@ -1,4 +1,4 @@
-import type { TaskType } from "$lib/api";
+import type { TaskType } from "#lib/api.ts";
 
 export const TASK_TYPES: Array<{ value: TaskType; label: string }> = [
   { value: "assignment", label: "Assignment" },

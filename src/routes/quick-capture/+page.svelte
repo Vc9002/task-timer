@@ -2,8 +2,8 @@
   import { onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
-  import { createTask, listClasses, type ClassRecord } from "$lib/api";
-  import { parseQuickCapture } from "$lib/quickCapture";
+  import { createTask, listClasses, type ClassRecord } from "#lib/api.ts";
+  import { parseQuickCapture } from "#lib/quickCapture.ts";
 
   let classes = $state<ClassRecord[]>([]);
   let shorthand = $state("");

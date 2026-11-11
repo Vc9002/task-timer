@@ -1,15 +1,15 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { localDate } from "$lib/format";
-  import DesktopSettings from "$lib/components/DesktopSettings.svelte";
-  import ThemeSettings from "$lib/components/ThemeSettings.svelte";
-  import UpdateSettings from "$lib/components/UpdateSettings.svelte";
-  import StudyCapacitySettings from "$lib/components/StudyCapacitySettings.svelte";
-  import TemplateSettings from "$lib/components/TemplateSettings.svelte";
-  import PomodoroSettings from "$lib/components/PomodoroSettings.svelte";
-  import IdleSettings from "$lib/components/IdleSettings.svelte";
-  import WeeklyReviewSettings from "$lib/components/WeeklyReviewSettings.svelte";
-  import CloudBackupSettings from "$lib/components/CloudBackupSettings.svelte";
+  import { localDate } from "#lib/format.ts";
+  import DesktopSettings from "#lib/components/DesktopSettings.svelte";
+  import ThemeSettings from "#lib/components/ThemeSettings.svelte";
+  import UpdateSettings from "#lib/components/UpdateSettings.svelte";
+  import StudyCapacitySettings from "#lib/components/StudyCapacitySettings.svelte";
+  import TemplateSettings from "#lib/components/TemplateSettings.svelte";
+  import PomodoroSettings from "#lib/components/PomodoroSettings.svelte";
+  import IdleSettings from "#lib/components/IdleSettings.svelte";
+  import WeeklyReviewSettings from "#lib/components/WeeklyReviewSettings.svelte";
+  import CloudBackupSettings from "#lib/components/CloudBackupSettings.svelte";
   import {
     getTodoistStatus,
     setTodoistToken,
@@ -28,7 +28,7 @@
     updateRecurringTemplate,
     type RecurringTemplate,
     type TodoistOutboxEntry,
-  } from "$lib/api";
+  } from "#lib/api.ts";
 
   let status = $state<TodoistStatus | null>(null);
   let mappings = $state<TodoistProjectMapping[]>([]);

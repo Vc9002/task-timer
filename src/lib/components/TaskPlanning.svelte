@@ -4,8 +4,8 @@
     listStudyBlocksForTask, listTaskDependencies, listTaskMilestones, listTasksForClass, moveTaskMilestone,
     removeTaskDependency, updateStudyBlock, updateTaskMilestone,
     type StudyBlock, type TaskDependency, type TaskMilestone, type TaskRecord,
-  } from "$lib/api";
-  import { formatMinutesShort } from "$lib/format";
+  } from "#lib/api.ts";
+  import { formatMinutesShort } from "#lib/format.ts";
   let { task, onchanged }: { task: TaskRecord; onchanged: () => Promise<void> } = $props();
   let blocks = $state<StudyBlock[]>([]);
   let milestones = $state<TaskMilestone[]>([]);

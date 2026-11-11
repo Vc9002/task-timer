@@ -1,8 +1,8 @@
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
-  import { timerStore } from "$lib/stores/timer.svelte";
-  import { formatHms } from "$lib/format";
-  import Icon from "$lib/components/Icon.svelte";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
+  import { formatHms } from "#lib/format.ts";
+  import Icon from "#lib/components/Icon.svelte";
 </script>
 
 <div class="mini" data-tauri-drag-region>

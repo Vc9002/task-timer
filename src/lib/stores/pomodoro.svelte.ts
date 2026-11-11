@@ -1,10 +1,10 @@
-import { getPomodoroSettings, notifyPomodoroPhase, setTrayPomodoroStatus, type PomodoroSettings } from "$lib/api";
-import { timerStore } from "$lib/stores/timer.svelte";
-import { formatHms } from "$lib/format";
+import { getPomodoroSettings, notifyPomodoroPhase, setTrayPomodoroStatus, type PomodoroSettings } from "#lib/api.ts";
+import { timerStore } from "#lib/stores/timer.svelte.ts";
+import { formatHms } from "#lib/format.ts";
 import {
   STORAGE_KEY, isLongBreak, parsePersisted, phaseMinutes, secondsRemaining, trayLabel,
   type ActivePhase, type Phase, type PersistedState,
-} from "$lib/pomodoro-machine";
+} from "#lib/pomodoro-machine.ts";
 
 class PomodoroStore {
   phase = $state<Phase>("idle");

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getAnalyticsToday, getAnalyticsWeek, getAnalyticsMonth, getEstimateAnalytics, getWeeklyReview, getStreaks, type EstimateAnalytics, type RangeSummary, type WeeklyReview, type Streaks } from "$lib/api";
-  import { formatDurationShort, formatMinutesShort, localDate } from "$lib/format";
+  import { getAnalyticsToday, getAnalyticsWeek, getAnalyticsMonth, getEstimateAnalytics, getWeeklyReview, getStreaks, type EstimateAnalytics, type RangeSummary, type WeeklyReview, type Streaks } from "#lib/api.ts";
+  import { formatDurationShort, formatMinutesShort, localDate } from "#lib/format.ts";
   type RangeKey = "today" | "week" | "month";
   let range = $state<RangeKey>("week"); let summary = $state<RangeSummary | null>(null); let intelligence = $state<EstimateAnalytics | null>(null); let review = $state<WeeklyReview | null>(null); let streaks = $state<Streaks | null>(null); let error = $state(""); let loading = $state(false);
   function mondayOf(date: Date): Date { const value = new Date(date); value.setDate(value.getDate() - ((value.getDay() + 6) % 7)); return value; }

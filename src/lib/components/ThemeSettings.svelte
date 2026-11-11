@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { themeStore, type ThemeMode } from "$lib/stores/theme.svelte";
+  import { themeStore, type ThemeMode } from "#lib/stores/theme.svelte.ts";
 
   const presets: { name: string; accent: string; accentSoft: string }[] = [
     { name: "Teal (default)", accent: "#276c65", accentSoft: "#e2eeeb" },

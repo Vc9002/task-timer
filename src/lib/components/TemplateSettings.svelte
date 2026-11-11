@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { createTaskTemplate, createTemplateMilestone, deleteTaskTemplate, deleteTemplateMilestone, listClasses, listTaskTemplates, listTemplateMilestones, type ClassRecord, type TaskTemplate, type TaskType, type TemplateMilestone } from "$lib/api";
-  import { TASK_TYPES, parseTags } from "$lib/taskMetadata";
+  import { createTaskTemplate, createTemplateMilestone, deleteTaskTemplate, deleteTemplateMilestone, listClasses, listTaskTemplates, listTemplateMilestones, type ClassRecord, type TaskTemplate, type TaskType, type TemplateMilestone } from "#lib/api.ts";
+  import { TASK_TYPES, parseTags } from "#lib/taskMetadata.ts";
   let templates = $state<TaskTemplate[]>([]);
   let classes = $state<ClassRecord[]>([]);
   let name = $state("");

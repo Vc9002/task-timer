@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getPomodoroSettings, savePomodoroSettings } from "$lib/api";
-  import { pomodoroStore } from "$lib/stores/pomodoro.svelte";
+  import { getPomodoroSettings, savePomodoroSettings } from "#lib/api.ts";
+  import { pomodoroStore } from "#lib/stores/pomodoro.svelte.ts";
 
   let workMinutes = $state(25);
   let breakMinutes = $state(5);

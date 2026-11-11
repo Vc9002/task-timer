@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { getWeek, scheduleTask, type WeekSummary, type WeekTask } from "$lib/api";
-  import PlannerPanel from "$lib/components/PlannerPanel.svelte";
-  import { formatMinutesShort, formatDurationShort, localDate } from "$lib/format";
-  import { timerStore } from "$lib/stores/timer.svelte";
+  import { getWeek, scheduleTask, type WeekSummary, type WeekTask } from "#lib/api.ts";
+  import PlannerPanel from "#lib/components/PlannerPanel.svelte";
+  import { formatMinutesShort, formatDurationShort, localDate } from "#lib/format.ts";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
 
   let week = $state<WeekSummary | null>(null);
   let error = $state("");

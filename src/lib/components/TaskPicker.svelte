@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
   import Modal from "./Modal.svelte";
-  import { timerStore } from "$lib/stores/timer.svelte";
+  import { timerStore } from "#lib/stores/timer.svelte.ts";
   let { onclose }: { onclose: () => void } = $props();
   type Task = { id: number; title: string; course_code: string; class_name: string | null };
   let tasks = $state<Task[]>([]);

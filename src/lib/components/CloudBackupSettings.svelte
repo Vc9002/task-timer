@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getCloudBackupSettings, saveCloudBackupSettings, pickCloudBackupFolder, runCloudBackupNow } from "$lib/api";
+  import { getCloudBackupSettings, saveCloudBackupSettings, pickCloudBackupFolder, runCloudBackupNow } from "#lib/api.ts";
 
   let enabled = $state(false);
   let folder = $state<string | null>(null);

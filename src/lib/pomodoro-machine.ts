@@ -1,5 +1,5 @@
 // Pure Pomodoro rules: no timers, storage, or Tauri calls, so they are trivially testable.
-import type { PomodoroSettings } from "$lib/api";
+import type { PomodoroSettings } from "#lib/api.ts";
 
 export type Phase = "idle" | "work" | "break";
 export type ActivePhase = Exclude<Phase, "idle">;

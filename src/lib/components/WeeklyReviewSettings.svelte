@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getWeeklyReviewSettings, saveWeeklyReviewSettings } from "$lib/api";
+  import { getWeeklyReviewSettings, saveWeeklyReviewSettings } from "#lib/api.ts";
 
   const weekdayLabels = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   let enabled = $state(false);
