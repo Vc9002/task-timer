@@ -17,7 +17,7 @@ fn safe(value: String) -> String {
 fn records(conn: &rusqlite::Connection, sql: &str) -> rusqlite::Result<Vec<serde_json::Value>> {
     use rusqlite::types::ValueRef;
     let mut stmt = conn.prepare(sql)?;
-    let names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
     let rows = stmt.query_map([], |row| {
         let mut record = serde_json::Map::new();
         for (i, name) in names.iter().enumerate() {
