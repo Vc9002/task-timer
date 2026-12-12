@@ -128,7 +128,10 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      # Full history so release notes can list commits since the previous tag.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
@@ -142,6 +145,23 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match tauri.conf.json version $APP_VERSION" >&2
             exit 1
           fi
+
+      - name: Generate release notes from commits since the previous tag
+        run: |
+          set -euo pipefail
+          PREV=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          if [ -n "$PREV" ]; then RANGE="$PREV..$GITHUB_REF_NAME"; else RANGE="$GITHUB_REF_NAME"; fi
+          {
+            echo "## Changes"
+            echo
+            # Drop the release-bump commit; keep everything else, newest first.
+            git log --no-merges --format='- %s (%h)' "$RANGE" | { grep -v '^- chore: release v' || true; }
+            if [ -n "$PREV" ]; then
+              echo
+              echo "Full changelog: https://github.com/${{ github.repository }}/compare/${PREV}...${GITHUB_REF_NAME}"
+            fi
+          } > release-notes.md
+          cat release-notes.md
 
       - name: Write latest.json and create release
         run: |
@@ -171,5 +191,5 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             --repo "${{ github.repository }}" \
             --title "TaskTimer ${GITHUB_REF_NAME}" \
-            --notes "See commit history for details." \
+            --notes-file release-notes.md \
             "$DMG" "artifacts/${MAC_TAR}" "artifacts/${WIN_EXE}" latest.json
